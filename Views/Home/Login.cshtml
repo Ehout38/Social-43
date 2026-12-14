@@ -1,0 +1,14 @@
+<h1>Sign in</h1>
+<form method="post" asp-action="Login">
+    <label>Login<input name="login" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <button>Sign in</button>
+</form>
+<h2>Create an account</h2>
+<form method="post" asp-action="Register">
+    <label>Login<input name="login" required></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" minlength="6" required></label>
+    <p>Use at least six characters with uppercase, lowercase, a number and a symbol.</p>
+    <button>Register</button>
+</form>

@@ -1,0 +1,24 @@
+@model List<Member>
+@{ List<Connection> links = ViewBag.Links; }
+<h1>Friends and requests</h1>
+@if (Model.Count == 0) { <p>No other members yet.</p> }
+@foreach (var person in Model)
+{
+    var link = links.FirstOrDefault(x => x.Sender == person.Id || x.Receiver == person.Id);
+    <article><section>
+        <span>@person.UserName</span>
+        @if (link == null)
+        {
+            <form asp-action="Invite" asp-route-id="@person.Id" method="post"><button>Add friend</button></form>
+        }
+        else if (link.Accepted) { <b>Friends</b> }
+        else if (link.Sender == ViewBag.Me) { <small>Request sent</small> }
+        else
+        {
+            <form asp-action="Respond" asp-route-id="@person.Id" method="post">
+                <button name="accept" value="true">Accept</button>
+                <button name="accept" value="false">Decline</button>
+            </form>
+        }
+    </section></article>
+}

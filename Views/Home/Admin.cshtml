@@ -1,0 +1,24 @@
+@model List<Member>
+<h1>Accounts</h1>
+@foreach (var person in Model)
+{
+    bool blocked = person.LockoutEnd > DateTimeOffset.UtcNow;
+    string role = ViewBag.Roles[person.Id];
+    <article>
+        <b>@person.UserName / @role</b>
+        <p>@person.Email / @(blocked ? "Locked" : "Active")</p>
+        @if (person.Id != ViewBag.Me)
+        {
+            <form asp-action="Manage" asp-route-id="@person.Id" method="post">
+                <select name="role" aria-label="Role">
+                    @foreach (var name in new[] { "User", "Moderator", "Admin" })
+                    {
+                        <option selected="@(role == name)">@name</option>
+                    }
+                </select>
+                <button>Set role</button>
+                <button name="block" value="@(!blocked ? "true" : "false")">@(blocked ? "Unblock" : "Block")</button>
+            </form>
+        }
+    </article>
+}

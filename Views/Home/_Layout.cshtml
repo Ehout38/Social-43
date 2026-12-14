@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+    <strong>Circle</strong>
+    <a href="/">Home</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a href="/Home/Friends">Friends</a>
+        @if (User.IsInRole("Admin")) { <a href="/Home/Admin">Administration</a> }
+        <form method="post" asp-action="Logout"><button>Sign out (@User.Identity.Name)</button></form>
+    }
+    else
+    {
+        <a href="/Home/Login">Sign in</a>
+    }
+</nav>
+@if (TempData["Message"] is string message)
+{
+    <aside>@message</aside>
+}
+<main>@RenderBody()</main>
+</body>
+</html>

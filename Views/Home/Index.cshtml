@@ -1,0 +1,33 @@
+@model List<Entry>
+<h1>Community feed</h1>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form method="post" asp-action="Publish">
+        <textarea name="description" placeholder="Share an update" required></textarea>
+        <select name="audience" aria-label="Audience">
+            <option>Public</option>
+            <option value="Friends">Friends only</option>
+            <option value="Private">Only me</option>
+        </select>
+        <button>Publish</button>
+    </form>
+}
+@if (Model.Count == 0) { <p>No posts to show yet.</p> }
+@foreach (var post in Model)
+{
+    <article>
+        <section><span><b>@post.Author.UserName</b> / @post.Audience</span><time>@post.Published.ToString("u")</time></section>
+        <p>@post.Description</p>
+        @if (User.IsInRole("Moderator") && post.Author.UserName != User.Identity?.Name && post.Audience == "Public")
+        {
+            <details>
+                <summary>Moderate</summary>
+                <form method="post" asp-action="Moderate" asp-route-id="@post.Id">
+                    <textarea name="description">@post.Description</textarea>
+                    <button>Save changes</button>
+                    <button name="hide" value="true">Hide post</button>
+                </form>
+            </details>
+        }
+    </article>
+}
